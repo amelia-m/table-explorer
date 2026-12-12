@@ -154,26 +154,37 @@ From the #27 review (ERD chips off shared trunks, 2026-10-09; the script was del
 Not table-explorer work; parked here because they were written in a table-explorer session and `_scratch/` is ignored. Remove each line once agent-config has taken it.
 
 All of it, plus the questions below marked for agent-config, is bundled for one paste in `_scratch/handoff_agent_config_bundle.md`.
+Amelia pasted the bundle into agent-config on 2026-10-30.
+As of 2026-12-11, two items are known to have landed (marked below); the rest are unchecked, so each stays until agent-config's rules, skills or `TODO.md` show it taken or dropped.
 
-Briefs to paste into an agent-config session:
+Briefs given to agent-config:
 
 - [ ] Amelia: paste `_scratch/handoff_transcript_size_tool.md`, so agent-config adopts `_scratch/transcript_size_breakdown.ps1` as a reusable transcript-size diagnostic (five fixes listed in the brief).
 - [ ] Amelia: paste `_scratch/handoff_session_review_cf07f66b.md`, so agent-config builds a contract with you and dispatches a review of how the long project-time-tracker session worked (four questions for you listed in the brief).
 - [ ] Amelia: paste `_scratch/handoff_adapted_caveman.md`, so agent-config builds an adapted caveman skill that cuts fluff but keeps assumption labels, verification, open items and destructive-action targets in full (Amelia, 2026-10-28, replacing the question of whether the caveman hook or the writing rules win).
 
-Decided, to hand to agent-config:
+Decided, handed to agent-config, and landed:
 
-- [ ] For the global rule "Ask before reading outside the working directory" (Amelia, 2026-10-28): "read-only for app settings and listing names of sessions should not need a question first". Reading a session's transcript or content still needs the question.
-- [ ] For the task-contract skill's "Dispatching on it" section (Amelia, 2026-10-28, "do it"): the dispatcher picks its own spot-checks, never the subagent's suggestions: every finding the subagent marked as a breach, plus two other cited lines at random, plus one acceptance line that is not a line citation (for example "lists what it deferred").
+- [x] Reading an application's settings and listing sessions need no question (Amelia, 2026-10-28): now in the global rule "Ask before reading outside the working directory".
+- [x] The dispatcher picks its own spot-checks (Amelia, 2026-10-28): now in agent-config's `claude/skills/task-contract/SKILL.md`, line 112 on 2026-12-11.
 
-Still open (Amelia decides each):
+Still open (Amelia decides each; she deferred all of these to a later session on 2026-12-11):
 
 - [ ] Decide which proposed rule or habit changes to adopt: 9 in `_scratch/reviews/2026-10-27-session-working-review.md` and 6 in `_scratch/reviews/2026-10-27-session-working-review-part2.md` (reviews of the session that wrote these handoffs).
-- [ ] Delete `tr_dump.py` from the Windows user temp folder (`%LOCALAPPDATA%\Temp`)? A review subagent wrote it there against its contract; its content was checked on 2026-10-28 and holds no transcript content.
+- [ ] Delete the original `tr_dump.py` from the Windows user temp folder (`%LOCALAPPDATA%\Temp`)?
+  A review subagent wrote it there against its contract; it prints a transcript's turns, shortened, for reading.
+  A hash-checked copy is kept at `_scratch/tr_dump.py` (2026-10-30), and the bundle offers it to agent-config as a companion to the size tool, so the original is a leftover.
+- [ ] Should `dev/check.R` also parse the root `app.R`?
+  It is the deployment entry point (23 lines), and neither the suite nor CI touches it, so a syntax error there would surface only at deploy.
+  Proposed (2026-10-30): yes, one line in `dev/check.R`; not the four root helper files, which look like stale copies of `R/utils_*.R` (nothing `source()`s them; not checked further) and belong to the existing item "The four root-level R files".
 - [ ] Does a brief pasted into another session count as dispatching an agent under the task-contract rule, and does a brief that leaves the contract to the receiving session satisfy it?
 - [ ] For Amelia to discuss with agent-config (in the bundle, with proposed wording): should "transcripts hold no work data above low risk" (Amelia, 2026-10-27) go into the global rule text?
 - [ ] For Amelia to discuss with agent-config (in the bundle): should agents be allowed to delete empty files, and leftover copies of something moved, without asking (Amelia, 2026-10-30)?
 - [ ] Unchecked items not picked on 2026-10-28 (numbers from the session's table), drop or keep: (2) whether project-time-tracker commit `8d28a2c` really had broken YAML; (3c) timing a resume of the 26 MB transcript to confirm size caused the hang; (5) full tool output at four transcript lines; (10) speed of the session. Items 6 (caveman) and 9 (em dashes in thinking; all thinking blocks were empty) are resolved.
+  Proposed (2026-10-30): drop all four, since none would change a decision.
+- [ ] Does GitHub delete merged branches here on its own?
+  `docs/session-handoffs` vanished from GitHub after #72 merged, without anyone deleting it; the likely cause is the repository setting "Automatically delete head branches", not checked.
+  The answer tells agents whether to expect remote cleanup after a merge.
 
 ## Detection measurement on public datasets (2026-10-10)
 
