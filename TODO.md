@@ -186,6 +186,15 @@ Still open (Amelia decides each; she deferred all of these to a later session on
   `docs/session-handoffs` vanished from GitHub after #72 merged, without anyone deleting it; the likely cause is the repository setting "Automatically delete head branches", not checked.
   The answer tells agents whether to expect remote cleanup after a merge.
 
+## Questions from the PPC tools session (2026-12-14)
+
+The PPC tools session asked, through Amelia, what table-explorer writes when it reads a table, how close that is to `data-dict.yaml`, and whether it can flag schema changes between repeated exports from the same source.
+The reply is in `_scratch/reply_ppc_tools_data_dict_2026-12-14.md` (1 file, for Amelia to paste; not sent by the agent).
+In short: the app already writes and reads data-dict YAML (spec 0.1.0); it writes no Parquet, and it has no schema-drift check.
+
+- [ ] Should table-explorer write Parquet files alongside the data-dict YAML, so the `data-dict` tool can validate them? `arrow` is already used for reading. Not asked for or decided.
+- [ ] Should table-explorer compare two loads of the same table, or two saved dictionaries or sessions, and report new, dropped, renamed or retyped columns? Today the duplicate-table prompt compares only dimensions and file size. Not designed; fixtures would be synthetic or public data.
+
 ## Detection measurement on public datasets (2026-10-10)
 
 Harness: `dev/fixtures/public/fetch.R` then
