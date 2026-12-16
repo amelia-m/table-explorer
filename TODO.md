@@ -192,8 +192,14 @@ The PPC tools session asked, through Amelia, what table-explorer writes when it 
 The reply is in `_scratch/reply_ppc_tools_data_dict_2026-12-14.md` (1 file, for Amelia to paste; not sent by the agent).
 In short: the app already writes and reads data-dict YAML (spec 0.1.0); it writes no Parquet, and it has no schema-drift check.
 
-- [ ] Should table-explorer write Parquet files alongside the data-dict YAML, so the `data-dict` tool can validate them? `arrow` is already used for reading. Not asked for or decided.
-- [ ] Should table-explorer compare two loads of the same table, or two saved dictionaries or sessions, and report new, dropped, renamed or retyped columns? Today the duplicate-table prompt compares only dimensions and file size. Not designed; fixtures would be synthetic or public data.
+- [ ] Schema-drift check: compare two exports of the same table and report the columns that were added or dropped, possibly renamed, or changed type.
+  Why: repeated exports often come with little or no documentation and no sign of when the schema changed, so a check should catch a change before anyone uses the new export.
+  Start from comparing two saved data-dict YAML files or two session JSONs: the session JSON already stores each column's R class.
+  Today the duplicate-table prompt compares only dimensions and file size.
+  Nothing is designed yet. Test fixtures are synthetic or public data only.
+  Requested by Amelia on 2026-12-14 through the PPC tools session, which said she chose this repository for it.
+- [ ] Should table-explorer write Parquet files alongside the data-dict YAML, so the `data-dict` tool can validate them? `arrow` is already used for reading.
+  Still open with Amelia (PPC tools session, 2026-12-14). Not an item to build until she decides.
 
 ## Detection measurement on public datasets (2026-10-10)
 
